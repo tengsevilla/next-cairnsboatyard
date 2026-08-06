@@ -13,6 +13,13 @@ export const metadata: Metadata = {
     title: "Gallery",
     description:
         "Discover more about our facilities and equipment through our photo gallery.",
+    alternates: { canonical: "/gallery" },
+    openGraph: {
+        title: "Gallery | Cairns Boat Yard",
+        description:
+            "Discover more about our facilities and equipment through our photo gallery.",
+        url: "/gallery",
+    },
 };
 
 
@@ -21,10 +28,13 @@ export default function Page() {
     const dir = path.join(process.cwd(), 'public/facility');
     const files = fs.readdirSync(dir).filter(file => /\.(jpe?g|png)$/i.test(file));
 
+    // "Photo 1"..."Photo 19" told screen readers and image search nothing. The
+    // filenames carry no subject either, so this is a generic but accurate
+    // description of what the gallery shows.
     const slides: Slide[] = files.map((file, index) => {
         return {
             src: `/facility/${file}`,
-            alt: `Photo ${index + 1}`,
+            alt: `Cairns Boat Yard facility and equipment, photo ${index + 1} of ${files.length}`,
         };
     });
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Gantari } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "react-hot-toast";
+import { StructuredData } from "@/components/StructuredData";
 
 const gantari = Gantari({
   variable: "--font-gantari",
@@ -52,10 +53,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en-AU">
       <body
         className={`${gantari.variable} antialiased`}
       >
+        <StructuredData />
         {children}
         <Toaster position="top-center" />
       </body>

@@ -11,6 +11,14 @@ import { DataFacility } from "@/data/Facility";
 
 import { Footer } from "@/components/Footer";
 import { CardServices } from "@/components/CardServices";
+import type { Metadata } from "next";
+
+// The homepage keeps the site-default title/description from the root layout;
+// the canonical matters because / redirects here.
+export const metadata: Metadata = {
+    alternates: { canonical: "/home" },
+    openGraph: { url: "/home" },
+};
 
 export default function Page() {
     return (
@@ -88,7 +96,7 @@ export default function Page() {
                         <div className="flex justify-end items-center">
                             <Image
                                 src={ImageHero3}
-                                alt="Hero Image"
+                                alt="Vessel on the hardstand at Cairns Boat Yard"
                                 width={400}
                                 height={398}
                                 sizes="400px"

@@ -14,6 +14,13 @@ export const metadata: Metadata = {
     title: "Contact Us",
     description:
         "Get in touch with Cairns Boat Yard. Whether you'd like to schedule a tour or bounce a question off us, we're here to help.",
+    alternates: { canonical: "/contact" },
+    openGraph: {
+        title: "Contact Cairns Boat Yard",
+        description:
+            "Whether you'd like to schedule a tour or bounce a question off us, we're here to help.",
+        url: "/contact",
+    },
 };
 
 export default function Page() {

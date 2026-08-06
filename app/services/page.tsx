@@ -12,6 +12,13 @@ export const metadata: Metadata = {
     title: "Services",
     description:
         "At Cairns Boat Yard, our commitment is to provide a seamless and enjoyable experience for every boat owner. Explore our comprehensive range of boatyard services.",
+    alternates: { canonical: "/services" },
+    openGraph: {
+        title: "Services | Cairns Boat Yard",
+        description:
+            "Explore our comprehensive range of boatyard services, designed to meet all your boating needs.",
+        url: "/services",
+    },
 };
 
 export default function Page() {
