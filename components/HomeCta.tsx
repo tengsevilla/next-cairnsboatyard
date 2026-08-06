@@ -35,11 +35,11 @@ export function HomeCta() {
                 className="pointer-events-none absolute inset-0 -z-10 opacity-[0.06] bg-[repeating-linear-gradient(135deg,#ffffff_0_1px,transparent_1px_10px)]"
             />
 
-            <div className="container mx-auto flex flex-col items-center gap-10 px-6 py-16 text-center lg:flex-row lg:justify-between lg:gap-16 lg:py-20 lg:text-left">
-                <p className="max-w-2xl text-pretty text-3xl font-bold leading-[1.15] sm:text-4xl lg:text-[2.75rem]">
-                    {/* The span is block, so the space collapses visually - it is
-                        kept so the sentence still reads as one string. */}
-                    <span className="block font-medium italic tracking-wide text-[#ffee73]">
+            <div className="container mx-auto flex flex-col items-center gap-6 px-6 py-10 text-center sm:py-12">
+                <p className="max-w-2xl text-pretty text-2xl font-bold leading-[1.2] sm:text-3xl lg:text-4xl">
+                    {/* The span is inline, so the sentence stays on one line where
+                        there is room and the space is preserved either way. */}
+                    <span className="font-medium italic tracking-wide text-[#ffee73]">
                         Interested?
                     </span>{" "}
                     Inquire about us today!
@@ -47,7 +47,7 @@ export function HomeCta() {
 
                 <Link
                     href="/contact"
-                    className="group relative inline-flex shrink-0 items-center gap-3 rounded-full bg-[#ffee73] px-9 py-4 text-base font-semibold tracking-wide text-primary-dark transition-transform duration-300 ease-out hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffee73] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                    className="group relative inline-flex shrink-0 items-center gap-2.5 rounded-full bg-[#ffee73] px-8 py-3 text-base font-semibold tracking-wide text-primary-dark transition-transform duration-300 ease-out hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffee73] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 >
                     {/* The glow the original button intended: `group` lives on the
                         Link, so this sibling actually reacts to hover and focus. */}
