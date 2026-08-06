@@ -20,7 +20,7 @@ export default function Page() {
                             <Mail className="w-6 h-6 mb-2 text-gray-800" />
                             <h4 className="font-semibold text-gray-900 mb-2">Write to Us</h4>
                             <a
-                                href="mailto:orchardliving@mail.com"
+                                href={`mailto:${DataCompany.email}`}
                                 className="inline-flex items-center text-gray-600 hover:text-black underline underline-offset-2"
                             >
                                 {DataCompany.email} <ExternalLink className="w-3 h-3 ml-1" />

@@ -1,26 +1,31 @@
 import { Anchor, ShieldCheck, Ship, ShipWheel, Wrench } from "lucide-react";
 import { JSX } from "react";
-import { DataFacility } from "./Facility";
 
 export type TService = {
     name: string;
     icon: JSX.Element;
     shortDescription: string;
     url: string;
-    imageUrl: string | undefined;
+    imageUrl: string;
     details: {
         description: string;
         benefit: string;
         benefits: string[];
     }
+    gallery?: string[];
+    galleryDescription?: string;
 };
 
-export const DataServices = [
+// imageUrl used to be looked up as DataFacility.find(id)?.image, which typed it
+// as possibly-undefined and fell back to a random picsum.photos placeholder in
+// production if an id was ever commented out of Facility.ts. These are the paths
+// those lookups resolved to.
+export const DataServices: TService[] = [
     {
         name: "Boat Maintenance", icon: <Wrench className="w-8 h-8 text-primary" />,
         shortDescription: "Professional antifouling, Propspeed application, topside polishing, waterblasting, and anode replacement using premium marine products.",
         url: "/services/details?service=boat-repairs",
-        imageUrl: DataFacility.find((item) => item.id === 1)?.image,
+        imageUrl: "/facility/19.jpg",
         details: {
             description: "Comprehensive care for your vessel, including antifouling preparation and application, Propspeed treatment for underwater metals, topside polishing, high-pressure waterblasting, and anode replacement. We use premium products like International and Sea Hawk antifouls, ensuring top-quality results tailored to your vessel’s needs.",
             benefit: "Enhance vessel performance, prevent costly repairs, and maintain long-term value through expert maintenance using premium marine-grade products.",
@@ -54,7 +59,7 @@ export const DataServices = [
         name: "Docking Services", icon: <Anchor className="w-8 h-8 text-primary" />,
         shortDescription: "Commercial-grade swing moorings available in water depths of 5 to 20 meters, suitable for vessels up to 70ft. Our dock can accommodate vessels up to 65ft in length with a 12ft draft.",
         url: "/services/details?service=docking-services",
-        imageUrl: DataFacility.find((item) => item.id === 21)?.image,
+        imageUrl: "/facility/21.jpeg",
         details: {
             description: "Cairns Boat Yard offers commercial-grade swing moorings available in water depths of 5 to 20 meters, suitable for vessels up to 70ft. Our dock can accommodate vessels up to 65ft in length with a 12ft draft. It is available for both short-term and long-term use and is equipped with water, as well as single and three-phase power.",
             benefit: "Secure and convenient mooring solutions with full utility access, ideal for both short and long-term stays.",
@@ -70,7 +75,7 @@ export const DataServices = [
         name: "Safety Inspection", icon: <ShieldCheck className="w-8 h-8 text-primary" />,
         shortDescription: "We can arrange out-of-water surveys for insurance and pre-sale purposes. We also have qualified delivery skippers for vessel transport worldwide.",
         url: "/services/details?service=safety-inspection",
-        imageUrl: DataFacility.find((item) => item.id === 7)?.image,
+        imageUrl: "/facility/7.jpg",
         details: {
             description: "Cairns Boat Yard facilitates out-of-water surveys for insurance assessments and pre-sale inspections, working closely with surveyors to ensure a smooth process. We also offer qualified and experienced delivery skippers for reliable vessel transport locally and internationally.",
             benefit: "Ensure peace of mind and compliance with insurance and sale requirements through certified inspections and professional delivery services.",
@@ -86,7 +91,7 @@ export const DataServices = [
         icon: <Ship className="w-8 h-8 text-primary" />,
         shortDescription: "We assist with the sale of your boat, offering expert support in advertising, inspections, and negotiations to ensure a smooth transaction.",
         url: "/services/details?service=boat-sales",
-        imageUrl: DataFacility.find((item) => item.id === 8)?.image,
+        imageUrl: "/facility/8.jpg",
         details: {
             description: "Cairns Boat Yard provides comprehensive support for boat sales, guiding owners through every step of the process—from preparing listings and coordinating viewings to handling inspections and finalizing negotiations. With industry knowledge and market insight, we help you achieve a successful and stress-free sale.",
             benefit: "Sell your vessel confidently with professional support in marketing, buyer engagement, and transaction handling.",
@@ -103,7 +108,7 @@ export const DataServices = [
         name: "Other Services", icon: <ShipWheel className="w-8 h-8 text-primary" />,
         shortDescription: "We provide a full range of on-site services and facilities, including mechanical repairs, painting, fiberglass work, compressed air hire, and more—everything you need for efficient vessel maintenance.",
         url: "/services/details?service=other-services",
-        imageUrl: DataFacility.find((item) => item.id === 13)?.image,
+        imageUrl: "/facility/13.jpg",
         details: {
             description: "Cairns Boat Yard offers a wide range of additional services and facilities to support all aspects of vessel maintenance and repair.",
             benefit: "Access a full suite of support services on-site to complete your vessel maintenance in one location, efficiently and professionally.",

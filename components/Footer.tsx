@@ -14,10 +14,10 @@ export const Footer = () => {
                 <div>
                     <h3 className="text-xl font-bold mb-4">Location</h3>
                     <ul className="space-y-2">
-                       <p>
-                        69 Lee Yan Rd, 
+                       <li>
+                        69 Lee Yan Rd,
                         East Trinity
-                        4871</p>
+                        4871</li>
                     </ul>
                 </div>
 

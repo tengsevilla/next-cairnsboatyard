@@ -83,15 +83,17 @@ const AnimatedList: React.FC<AnimatedListProps> = ({
     );
   };
 
-  // Keyboard navigation: arrow keys, tab, and enter selection
+  // Keyboard navigation: arrow keys and enter selection.
+  // Tab and Shift+Tab are deliberately NOT handled here - this listener is on
+  // window, so preventing them hijacked tab navigation for the whole page.
   useEffect(() => {
     if (!enableArrowNavigation) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "ArrowDown" || (e.key === "Tab" && !e.shiftKey)) {
+      if (e.key === "ArrowDown") {
         e.preventDefault();
         setKeyboardNav(true);
         setSelectedIndex((prev) => Math.min(prev + 1, items.length - 1));
-      } else if (e.key === "ArrowUp" || (e.key === "Tab" && e.shiftKey)) {
+      } else if (e.key === "ArrowUp") {
         e.preventDefault();
         setKeyboardNav(true);
         setSelectedIndex((prev) => Math.max(prev - 1, 0));

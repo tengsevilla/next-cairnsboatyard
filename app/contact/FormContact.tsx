@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
-import { toast } from "react-hot-toast";;
+import { toast } from "react-hot-toast";
 import emailjs from "emailjs-com";
 import { DataCompany } from "@/data/Contact";
 
@@ -36,7 +36,6 @@ const FormContact = () => {
 
         try {
             await handleSendEmail(data);
-            console.log("Successfully sent:", data);
 
             toast.success("Message sent successfully! 🚀");
             reset();
@@ -82,6 +81,9 @@ const FormContact = () => {
 
         } catch (error) {
             console.error('Error sending email', error);
+            // Must rethrow: onSubmit awaits this, so swallowing the error made a
+            // failed send show the success toast and clear the visitor's message.
+            throw error;
         }
     };
 
@@ -97,8 +99,8 @@ const FormContact = () => {
 
                 <div className="flex flex-col items-start">
                     <Image
-                        src="/yardmanager.jpg" // Replace with your image
-                        alt="Monica"
+                        src="/yardmanager.jpg"
+                        alt="Ben Mumby, Yard Manager"
                         width={100}
                         height={100}
                         className="rounded-lg object-cover mb-3"

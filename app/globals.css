@@ -1,11 +1,6 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* --text: hsl(256, 74%, 6%); */
-  /* --background: hsl(255, 67%, 99%);
-  --primary: hsl(255, 85%, 35%);
-  --secondary: hsl(240, 85%, 66%);
-  --accent: hsl(75, 63%, 49%); */
   --text: hsl(0, 0%, 0%);
   --background: hsl(180, 60%, 99%);
   --primary: hsl(204, 91%, 31%);
@@ -27,6 +22,13 @@
   --color-primary-dark: oklch(0.28 0.14 249.1);
   --color-secondary-dark: oklch(0.75 0.06 192.0);
   --color-accent-dark: oklch(0.29 0.14 141.5);
+
+  /* Referenced by shadcn components but never defined, so those utilities
+     emitted nothing. Only the three actually in use are added, and each is
+     set to what the component already rendered as. */
+  --color-ring: var(--primary);
+  --color-card: var(--background);
+  --color-card-foreground: var(--text);
 }
 
 body {
@@ -35,14 +37,11 @@ body {
   font-family: var(--font-gantari), sans-serif;
 }
 
-
 @layer base {
-  * {
-    @apply outline-[var(--color-primary)]/50;
-  }
-
-  body {
-    @apply bg-[var(--color-background)] text-[var(--color-foreground)];
+  /* The focus ring, scoped to :focus-visible. This was previously applied to
+     the universal selector, which set an outline colour on every element. */
+  :focus-visible {
+    @apply outline-ring/50;
   }
 }
 

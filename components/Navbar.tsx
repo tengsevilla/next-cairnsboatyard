@@ -46,7 +46,8 @@ export default function Navbar({ children }: Props) {
                         ref={navRef}
                         className="container mx-auto px-6 flex justify-between items-center"
                     >
-                        <Link href="/" className="text-xl font-bold text-white flex items-center space-x-2">
+                        {/* /home directly, not / - the root only redirects here */}
+                        <Link href="/home" className="text-xl font-bold text-white flex items-center space-x-2">
                             <Image
                                 src={LogoCompany}
                                 alt="Cairns Boat Yard"
