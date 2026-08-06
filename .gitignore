@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# image originals archived by scripts/optimize-images.mjs
+/_originals/
