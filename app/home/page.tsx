@@ -1,5 +1,4 @@
 import Navbar from "@/components/Navbar";
-// import TextRotateHero from "@/components/TextRotateHero";
 import ImageHero from "@/public/hero-min.jpg"
 import ImageHero3 from "@/public/hero-3-min.jpg";
 import Image from "next/image";

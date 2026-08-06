@@ -3,7 +3,6 @@ import Navbar from "@/components/Navbar";
 import ImageHero from "@/public/contact-Us-bg.jpeg";
 import { Mail, Phone, MapPin, ExternalLink, Facebook } from "lucide-react";
 import FormContact from "./FormContact";
-// import { FrequentlyAsked } from "./FrequentlyAsked";
 import { DataCompany } from "@/data/Contact";
 import Image from "next/image";
 export default function Page() {
@@ -69,16 +68,6 @@ export default function Page() {
             <section className="pb-8 mx-4 sm:mx-0">
                 <FormContact />
             </section>
-            {/* <section className="max-w-3xl mx-auto px-4 py-10">
-                <div className="text-center mb-10">
-                    <h2 className="text-3xl font-bold mb-2">Looking For Help?</h2>
-                    <p className="text-gray-500">
-                        Lorem ipsum dolor sit amet consectetur. Volutpat est faucibus eget
-                        quis quisque in molestie vestibulum.
-                    </p>
-                </div>
-                <FrequentlyAsked />
-            </section> */}
             {/* Footer with Contact Us */}
             <Footer />
         </Navbar>
