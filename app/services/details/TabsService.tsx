@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState } from "react";
 import clsx from "clsx";
 import { DataServices } from "@/data/Services";
 import { usePathname, useSearchParams } from "next/navigation";
@@ -14,21 +14,14 @@ const TabsService = () => {
     const pathname = usePathname();
     const searchParams = useSearchParams();
 
-    const [activeTab, setActiveTab] = useState<string | null>(null);
+    // The URL picks the initial tab; clicking a tab overrides it without navigating.
+    // Derived during render rather than in an effect, so there is no null first paint.
+    const [selectedTab, setSelectedTab] = useState<string | null>(null);
+    const activeTab = selectedTab ?? `${pathname}?service=${searchParams.get("service")}`;
 
-    // Ensure activeTab is only set after mount
-    useEffect(() => {
-        const service = searchParams.get("service");
-        const fullPath = `${pathname}?service=${service}`;
-        setActiveTab(fullPath);
-    }, [pathname, searchParams]);
-
-    // Memoize active service data
-    const activeService = useMemo(() => {
-        return DataServices.find((t) => t.url === activeTab);
-    }, [activeTab]);
-
-    if (!activeService) return null; // Don't render until activeTab is ready
+    // Fall back to the first service so an unknown ?service= never renders a blank page.
+    const activeService =
+        DataServices.find((t) => t.url === activeTab) ?? DataServices[0];
 
     return (
         <div className="flex flex-col sm:flex-row w-full max-w-6xl mx-auto rounded-xl overflow-hidden sm:h-auto min-h-[700px]">
@@ -37,7 +30,7 @@ const TabsService = () => {
                 {DataServices.map((tab) => (
                     <button
                         key={tab.name}
-                        onClick={() => setActiveTab(tab.url)}
+                        onClick={() => setSelectedTab(tab.url)}
                         className={clsx(
                             "flex items-center gap-2 px-4 py-4 rounded-md text-sm transition-all w-full justify-center sm:justify-start cursor-pointer",
                             activeTab === tab.url

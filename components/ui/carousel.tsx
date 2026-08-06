@@ -111,6 +111,10 @@ const Carousel = React.forwardRef<
         return
       }
 
+      // Reads the initial scroll state off the Embla instance at subscribe time.
+      // This is the standard external-store subscription pattern, not a cascading
+      // render; kept as-is so this vendored shadcn file stays upstream-identical.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       onSelect(api)
       api.on("reInit", onSelect)
       api.on("select", onSelect)
