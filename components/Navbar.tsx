@@ -48,8 +48,9 @@ export default function Navbar({ children }: Props) {
                     >
                         <Link href="/" className="text-xl font-bold text-white flex items-center space-x-2">
                             <Image
-                                src={LogoCompany as unknown as string}
+                                src={LogoCompany}
                                 alt="Cairns Boat Yard"
+                                priority
                                 className="w-50 h-12"
                             />
                         </Link>

@@ -34,6 +34,7 @@ export default function PhotoGallery({ slides }: { slides: Slide[] }) {
                             alt={slide.alt || ''}
                             width={400}
                             height={300}
+                            sizes="(min-width: 768px) 33vw, 50vw"
                             className="w-full h-[200px] object-cover transition-transform duration-200 hover:scale-105"
                         />
                     </div>

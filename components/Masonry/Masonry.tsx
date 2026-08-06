@@ -1,6 +1,7 @@
 "use client"
 import React, { useState, useEffect, useMemo, useRef } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion } from "motion/react";
+import Image from "next/image";
 
 interface MasonryItem {
   id: string | number;
@@ -21,9 +22,13 @@ interface MasonryProps {
 
 function Masonry({ data }: MasonryProps) {
   const [columns, setColumns] = useState<number>(2);
+  const ref = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState<number>(0);
 
+  // One listener for both the column count and the measured width; these used to
+  // be two separate resize handlers doing the same work.
   useEffect(() => {
-    const updateColumns = () => {
+    const handleResize = () => {
       if (window.matchMedia("(min-width: 1500px)").matches) {
         setColumns(5);
       } else if (window.matchMedia("(min-width: 1000px)").matches) {
@@ -33,18 +38,6 @@ function Masonry({ data }: MasonryProps) {
       } else {
         setColumns(1); // Mobile devices
       }
-    };
-
-    updateColumns();
-    window.addEventListener("resize", updateColumns);
-    return () => window.removeEventListener("resize", updateColumns);
-  }, []);
-
-  const ref = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState<number>(0);
-
-  useEffect(() => {
-    const handleResize = () => {
       if (ref.current) {
         setWidth(ref.current.offsetWidth);
       }
@@ -72,35 +65,40 @@ function Masonry({ data }: MasonryProps) {
     return [heights, gridItems];
   }, [columns, data, width]);
 
+  // Until the container has been measured, every tile would be positioned at
+  // x:0 with width:0. Render the bare measuring container instead so the first
+  // paint isn't a stack of collapsed tiles.
+  if (width === 0) {
+    return <div ref={ref} className="relative w-full" />;
+  }
+
   return (
     <div
       ref={ref}
       className="relative w-full h-full"
       style={{ height: Math.max(...heights) }}
     >
-      <AnimatePresence>
-        {gridItems.map((item) => (
-          <motion.div
-            key={item.id}
-            initial={{ opacity: 0, scale: 0.9, x: item.x, y: item.y }}
-            animate={{ opacity: 1, scale: 1, x: item.x, y: item.y }}
-            exit={{ opacity: 0, scale: 0.8, y: item.y + 20 }}
-            transition={{ duration: 0.5, ease: "easeInOut" }}
-            className="absolute p-[15px]"
-            style={{ width: item.width, height: item.height }}
-          >
-            <div
-              className="relative w-full h-full overflow-hidden uppercase text-[10px] leading-[10px] rounded-[4px] shadow-[0px_10px_50px_-10px_rgba(0,0,0,0.2)] transition duration-300 ease hover:scale-110"
-              style={{
-                backgroundColor: "#ffffff",
-                backgroundImage: `url(${item.image})`,
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-              }}
+      {gridItems.map((item) => (
+        <motion.div
+          key={item.id}
+          initial={{ opacity: 0, scale: 0.9, x: item.x, y: item.y }}
+          animate={{ opacity: 1, scale: 1, x: item.x, y: item.y }}
+          transition={{ duration: 0.5, ease: "easeInOut" }}
+          className="absolute p-[15px]"
+          style={{ width: item.width, height: item.height }}
+        >
+          <div className="relative w-full h-full overflow-hidden rounded-[4px] bg-white shadow-[0px_10px_50px_-10px_rgba(0,0,0,0.2)] transition duration-300 ease hover:scale-110">
+            <Image
+              src={item.image}
+              alt=""
+              fill
+              // Mirrors the matchMedia breakpoints above.
+              sizes="(min-width: 1500px) 20vw, (min-width: 1000px) 25vw, (min-width: 600px) 33vw, 100vw"
+              className="object-cover object-center"
             />
-          </motion.div>
-        ))}
-      </AnimatePresence>
+          </div>
+        </motion.div>
+      ))}
     </div>
   );
 }

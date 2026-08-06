@@ -69,10 +69,13 @@ const TabsService = () => {
                         {activeService.imageUrl && (
                             <Image
                                 src={activeService.imageUrl}
-                                alt="Service Image"
-                                className="rounded-lg shadow-md max-w-full"
+                                alt={activeService.name}
+                                // Sources are a mix of 3:4 and 4:3, so h-auto lets each
+                                // photo keep its own ratio instead of being squashed.
+                                className="rounded-lg shadow-md max-w-full h-auto"
                                 width={500}
-                                height={300}
+                                height={375}
+                                sizes="500px"
                             />
                         )}
                     </div>

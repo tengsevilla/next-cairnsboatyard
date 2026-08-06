@@ -18,13 +18,21 @@ export default function Page() {
             {/* Hero section */}
             <section
                 id="hero"
-                className="relative w-full h-170 bg-cover bg-center"
-                style={{
-                    backgroundImage: `url(${ImageHero.src})`,
-                    backgroundColor: 'rgba(0, 0, 0, 0.3)',
-                    backgroundBlendMode: 'darken',
-                }}
+                className="relative isolate overflow-hidden w-full h-170"
                 >
+                {/* Was a CSS background, so the raw file was served with no srcset
+                    and no WebP/AVIF. The bg-black/30 overlay is equivalent to the
+                    old rgba(0,0,0,0.3) + backgroundBlendMode: darken. */}
+                <Image
+                    src={ImageHero}
+                    alt=""
+                    fill
+                    priority
+                    sizes="100vw"
+                    className="object-cover object-center -z-10"
+                />
+                <div aria-hidden className="absolute inset-0 -z-10 bg-black/30" />
+
                 {/* Centered Title */}
                 <div className="absolute inset-0 flex items-center justify-center text-center px-4">
                     <h1
@@ -82,7 +90,8 @@ export default function Page() {
                                 src={ImageHero3}
                                 alt="Hero Image"
                                 width={400}
-                                height={300}
+                                height={398}
+                                sizes="400px"
                                 className="rounded-lg shadow-lg"
                             />
                         </div>

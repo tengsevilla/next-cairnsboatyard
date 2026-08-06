@@ -4,22 +4,13 @@ import ImageHero from "@/public/contact-Us-bg.jpeg";
 import { Mail, Phone, MapPin, ExternalLink } from "lucide-react";
 import { Facebook } from "@/components/ui/facebook-icon";
 import FormContact from "./FormContact";
+import { PageBanner } from "@/components/PageBanner";
 import { DataCompany } from "@/data/Contact";
 import Image from "next/image";
 export default function Page() {
     return (
         <Navbar>
-            <section
-                id="hero"
-                className="w-[calc(100%-16px)] mx-auto mt-22 mb-8 h-[150px] rounded-lg bg-cover bg-center flex items-center justify-center sm:justify-start pl-0 sm:pl-64 sm:h-[250px] sm:rounded-4xl sm:w-[calc(100%-400px)]"
-                style={{
-                    backgroundImage: `url(${ImageHero.src})`,
-                    backgroundColor: 'rgba(0, 0, 0, 0.3)',
-                    backgroundBlendMode: 'darken',
-                }}
-            >
-                <h1 className="text-white text-5xl font-bold" style={{ textShadow: '2px 2px 4px rgba(0, 0, 0, 0.5)' }}>Contact Us</h1>
-            </section>
+            <PageBanner image={ImageHero} title="Contact Us" />
 
             <section>
                 <div className="w-full max-w-6xl mx-auto border-t border-gray-200 py-10 px-4 sm:px-6 lg:px-8">

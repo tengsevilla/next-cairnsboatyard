@@ -21,6 +21,7 @@ export const CardService = ({ item }: Props) => {
                     src={item?.imageUrl || "https://picsum.photos/320/380"}
                     alt="Random Image"
                     fill
+                    sizes="320px"
                     className="object-cover"
                 />
             </div>
