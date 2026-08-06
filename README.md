@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cairns Boat Yard
+
+Marketing site for [Cairns Boat Yard](https://www.cairnsboatyard.com.au) — a full-service marine facility in Cairns, Far North Queensland.
+
+Built with Next.js 15 (App Router), React 19, Tailwind CSS v4, and shadcn/ui.
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create `.env.local` with the EmailJS credentials from the client's account — the contact form sends both the enquiry and an auto-reply from the browser:
 
-## Learn More
+```
+NEXT_PUBLIC_EMAILJS_SERVICE_ID=
+NEXT_PUBLIC_EMAILJS_USER_TEMPLATE_ID=
+NEXT_PUBLIC_EMAILJS_CLIENT_TEMPLATE_ID=
+NEXT_PUBLIC_EMAILJS_PUBLIC_USER_ID=
+```
 
-To learn more about Next.js, take a look at the following resources:
+Without these the contact form renders but submissions fail.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+app/
+  home/          landing page (/ redirects here)
+  services/      service overview + /services/details
+  gallery/       facility photo gallery
+  contact/       contact form, FAQs, map
+components/      shared UI; components/ui/ is shadcn
+data/            all site copy and structured content
+public/facility/ facility photos
+```
 
-## Deploy on Vercel
+**Editing copy:** site content lives in `data/` (`Contact.ts`, `Services.tsx`, `Facility.ts`, `FAQs.ts`, `Reviews.ts`), not inline in components.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Theme:** colour tokens are defined in `app/globals.css` under `@theme inline`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Scripts
+
+| Script | Purpose |
+|---|---|
+| `npm run dev` | dev server (Turbopack) |
+| `npm run build` | production build |
+| `npm run start` | serve the production build |
+| `npm run lint` | ESLint |
