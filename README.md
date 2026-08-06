@@ -2,7 +2,7 @@
 
 Marketing site for [Cairns Boat Yard](https://www.cairnsboatyard.com.au) — a full-service marine facility in Cairns, Far North Queensland.
 
-Built with Next.js 15 (App Router), React 19, Tailwind CSS v4, and shadcn/ui.
+Built with Next.js 16 (App Router), React 19, Tailwind CSS v4, and shadcn/ui.
 
 ## Getting Started
 
@@ -51,3 +51,13 @@ public/facility/ facility photos
 | `npm run build` | production build |
 | `npm run start` | serve the production build |
 | `npm run lint` | ESLint |
+
+## Images
+
+`public/` is kept lean by `scripts/optimize-images.mjs` (sharp). After adding photos:
+
+```bash
+node scripts/optimize-images.mjs --apply
+```
+
+It archives originals to the gitignored `_originals/` and prints a before/after table. Always give `next/image` a `sizes`.
