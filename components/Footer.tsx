@@ -1,5 +1,6 @@
 import { DataCompany } from "@/data/Contact"
-import { Clock, Phone, Mail, Facebook } from "lucide-react"
+import { Clock, Phone, Mail } from "lucide-react"
+import { Facebook } from "@/components/ui/facebook-icon"
 import Image from "next/image"
 import Link from "next/link"
 

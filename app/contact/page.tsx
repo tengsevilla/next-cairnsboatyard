@@ -1,7 +1,8 @@
 import { Footer } from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import ImageHero from "@/public/contact-Us-bg.jpeg";
-import { Mail, Phone, MapPin, ExternalLink, Facebook } from "lucide-react";
+import { Mail, Phone, MapPin, ExternalLink } from "lucide-react";
+import { Facebook } from "@/components/ui/facebook-icon";
 import FormContact from "./FormContact";
 import { DataCompany } from "@/data/Contact";
 import Image from "next/image";

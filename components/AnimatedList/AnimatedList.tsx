@@ -7,7 +7,7 @@ import React, {
   MouseEventHandler,
   UIEvent,
 } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView } from "motion/react";
 import { TReview } from "@/data/Reviews";
 import { Star } from "lucide-react";
 
