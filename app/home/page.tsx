@@ -2,7 +2,7 @@ import Navbar from "@/components/Navbar";
 import ImageHero from "@/public/hero-min.jpg"
 import ImageHero3 from "@/public/hero-3-min.jpg";
 import Image from "next/image";
-import { AuroraButton } from "@/components/ui/aurora-button";
+import { HomeCta } from "@/components/HomeCta";
 import Masonry from "@/components/Masonry/Masonry";
 import MapEmbed from "@/components/MapEmbed";
 import AnimatedList from "@/components/AnimatedList/AnimatedList";
@@ -118,18 +118,7 @@ export default function Page() {
 
 
 
-            <section className="bg-primary-dark py-8 text-white flex items-center justify-center">
-                <div className="flex flex-row items-center gap-4">
-                    <div className="text-center text-4xl font-bold">
-                        Interested? Inquire about us today!
-                    </div>
-                    <a href="/contact">
-                        <AuroraButton className="bg-primary cursor-pointer" glowClassName="from-[#f2e9a3] via-[#ffee73] to-[#f2e9a3]">
-                            Contact Us
-                        </AuroraButton>
-                    </a>
-                </div>
-            </section>
+            <HomeCta />
 
             {/* Facility Section */}
             <section className="bg-background py-16 text-primary-dark">
