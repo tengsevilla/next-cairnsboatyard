@@ -5,6 +5,15 @@ import ImageHero from "@/public/hero-services-min-2.jpg";
 import { PageBanner } from "@/components/PageBanner";
 import { CardService } from "./CardService";
 import { DataServices } from "@/data/Services";
+import type { Metadata } from "next";
+
+// Derived from this page's own <h1>/<h2> and intro paragraph.
+export const metadata: Metadata = {
+    title: "Services",
+    description:
+        "At Cairns Boat Yard, our commitment is to provide a seamless and enjoyable experience for every boat owner. Explore our comprehensive range of boatyard services.",
+};
+
 export default function Page() {
     return (
         <Navbar>

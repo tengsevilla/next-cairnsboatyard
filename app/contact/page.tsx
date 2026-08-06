@@ -7,6 +7,15 @@ import FormContact from "./FormContact";
 import { PageBanner } from "@/components/PageBanner";
 import { DataCompany } from "@/data/Contact";
 import Image from "next/image";
+import type { Metadata } from "next";
+
+// Derived from this page's own <h2> and the form's intro line.
+export const metadata: Metadata = {
+    title: "Contact Us",
+    description:
+        "Get in touch with Cairns Boat Yard. Whether you'd like to schedule a tour or bounce a question off us, we're here to help.",
+};
+
 export default function Page() {
     return (
         <Navbar>

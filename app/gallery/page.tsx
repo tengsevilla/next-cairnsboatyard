@@ -6,6 +6,14 @@ import { PageBanner } from "@/components/PageBanner";
 import { Badge } from "@/components/ui/badge";
 import fs from 'fs';
 import path from 'path';
+import type { Metadata } from "next";
+
+// Derived from this page's own <h2> and intro paragraph.
+export const metadata: Metadata = {
+    title: "Gallery",
+    description:
+        "Discover more about our facilities and equipment through our photo gallery.",
+};
 
 
 export default function Page() {

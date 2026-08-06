@@ -4,6 +4,14 @@ import TabsService from "./TabsService";
 import { PageBanner } from "@/components/PageBanner";
 import { Footer } from "@/components/Footer";
 import { Suspense } from "react";
+import type { Metadata } from "next";
+
+// Derived from this page's own <h1>.
+export const metadata: Metadata = {
+    title: "Service Details",
+    description:
+        "Detailed information on boat maintenance, docking, safety inspections, boat sales and other services at Cairns Boat Yard.",
+};
 
 export default function Page() {
     return (
